@@ -51,7 +51,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   return (
     <AppContext.Provider value={{ user, setUser, theme, toggleTheme }}>
       <Header />
-      <main className="max-w-4xl mx-auto px-4 py-6">{children}</main>
+      <main className="max-w-4xl mx-auto px-3 sm:px-4 py-5">{children}</main>
     </AppContext.Provider>
   );
 }
@@ -76,32 +76,33 @@ function Header() {
           : 'bg-white/95 border-gray-200 text-gray-900'
       } backdrop-blur`}
     >
-      <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
-        <Link href="/" className="flex items-center gap-2 font-bold text-lg tracking-wider">
-          <Feather className="w-5 h-5" />
+      <div className="max-w-4xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+        <Link
+          href="/"
+          className="flex items-center gap-1.5 font-bold text-base sm:text-lg tracking-wider whitespace-nowrap shrink-0"
+        >
+          <Feather className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
           <span>五七五文庫</span>
         </Link>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* デザイン切り替えボタン */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button
             onClick={toggleTheme}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium border transition whitespace-nowrap ${
               isBungo
                 ? 'bg-[#2c2520] text-[#f7f4eb] border-[#2c2520]'
                 : 'bg-indigo-600 text-white border-indigo-600'
             }`}
-            title="表示デザインを切り替え"
           >
             {isBungo ? (
               <>
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>文豪モード</span>
+                <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                <span>文豪</span>
               </>
             ) : (
               <>
-                <Smartphone className="w-3.5 h-3.5" />
-                <span>SNSモード</span>
+                <Smartphone className="w-3.5 h-3.5 shrink-0" />
+                <span>SNS</span>
               </>
             )}
           </button>
@@ -110,21 +111,21 @@ function Header() {
             <>
               <Link
                 href="/novels/new"
-                className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold ${
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${
                   isBungo
                     ? 'bg-[#8b3a3a] text-white hover:bg-[#702d2d]'
                     : 'bg-emerald-600 text-white hover:bg-emerald-700'
                 }`}
               >
-                <PenTool className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">詠む</span>
+                <PenTool className="w-3.5 h-3.5 shrink-0" />
+                <span>詠む</span>
               </Link>
-              <Link href="/profile" className="flex items-center gap-1.5">
+              <Link href="/profile" className="shrink-0">
                 <Avatar url={user.avatarUrl} name={user.displayName} size="sm" />
               </Link>
               <button
                 onClick={handleLogout}
-                className="p-1.5 opacity-60 hover:opacity-100"
+                className="p-1.5 opacity-60 hover:opacity-100 shrink-0"
                 title="ログアウト"
               >
                 <LogOut className="w-4 h-4" />
@@ -133,14 +134,14 @@ function Header() {
           ) : (
             <Link
               href="/auth"
-              className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold border whitespace-nowrap ${
                 isBungo
                   ? 'border-[#2c2520] hover:bg-[#2c2520] hover:text-[#f7f4eb]'
                   : 'border-gray-300 hover:bg-gray-100'
               }`}
             >
-              <User className="w-3.5 h-3.5" />
-              <span>ログイン / 登録</span>
+              <User className="w-3.5 h-3.5 shrink-0" />
+              <span>ログイン</span>
             </Link>
           )}
         </div>
@@ -177,7 +178,6 @@ export function Avatar({
   );
 }
 
-/* 川柳（5・7・5）入力コンポーネント */
 export function SenryuInput({
   kami,
   naka,
