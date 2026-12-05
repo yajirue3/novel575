@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique // ログイン用ID（半角英数字など）
+  passwordHash String
+  displayName  String    // 表示名（ペンネーム）
+  avatarUrl    String?   // Vercel Blobのアイコン画像URL
+  bio          String?   // 自己紹介
+  createdAt    DateTime  @default(now())
+
+  novels       Novel[]
+  verses       Verse[]
+  likes        Like[]
+  verseLikes   VerseLike[]
+}
+
+model Novel {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  mode        String   @default("SOLO") // "SOLO"（ソロ執筆） or "RELAY"（リレー執筆）
+  isCompleted Boolean  @default(false)
+  authorId    String
+  author      User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  verses      Verse[]
+  likes       Like[]
+}
+
+model Verse {
+  id        String      @id @default(cuid())
+  kami      String      // 上五
+  naka      String      // 中七
+  shimo     String      // 下五
+  order     Int         // 何句目か
+  novelId   String
+  novel     Novel       @relation(fields: [novelId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt DateTime    @default(now())
+
+  likes     VerseLike[]
+}
+
+model Like {
+  id        String   @id @default(cuid())
+  userId    String
+  novelId   String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  novel     Novel    @relation(fields: [novelId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, novelId])
+}
+
+model VerseLike {
+  id        String   @id @default(cuid())
+  userId    String
+  verseId   String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  verse     Verse    @relation(fields: [verseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, verseId])
+}
