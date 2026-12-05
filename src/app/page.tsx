@@ -33,20 +33,19 @@ export default function HomePage() {
   }, [filter]);
 
   return (
-    <div className="space-y-6">
-      {/* ヒーロー＆フィルタ */}
+    <div className="space-y-5">
       <div
-        className={`p-5 rounded-xl border ${
+        className={`p-4 sm:p-5 rounded-xl border ${
           isBungo
             ? 'bg-[#efe9d9] border-[#d5cbb8]'
             : 'bg-white border-gray-200 shadow-sm'
         }`}
       >
-        <h1 className="text-xl sm:text-2xl font-bold mb-1">
+        <h1 className="text-lg sm:text-2xl font-bold mb-1">
           五・七・五だけで紡ぐ物語
         </h1>
-        <p className="text-xs sm:text-sm opacity-80 mb-4">
-          一人の筆致で貫く「ソロ小説」も、みんなで一句ずつ繋ぐ「リレー小説」も自由自在。
+        <p className="text-xs sm:text-sm opacity-80 mb-3">
+          一人の筆致で貫く「ソロ」も、みんなで一句ずつ繋ぐ「リレー」も自由自在。
         </p>
 
         <div className="flex gap-2">
@@ -54,7 +53,7 @@ export default function HomePage() {
             <button
               key={m}
               onClick={() => setFilter(m)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+              className={`px-3 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap ${
                 filter === m
                   ? isBungo
                     ? 'bg-[#8b3a3a] text-white'
@@ -70,7 +69,6 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* 作品一覧 */}
       {loading ? (
         <div className="text-center py-12 opacity-60">読み込み中...</div>
       ) : novels.length === 0 ? (
@@ -83,7 +81,7 @@ export default function HomePage() {
             <Link
               key={novel.id}
               href={`/novels/${novel.id}`}
-              className={`block p-5 rounded-xl border transition hover:-translate-y-0.5 ${
+              className={`block p-4 sm:p-5 rounded-xl border transition hover:-translate-y-0.5 ${
                 isBungo
                   ? 'bg-[#fbf9f4] border-[#d5cbb8] hover:border-[#8b3a3a]'
                   : 'bg-white border-gray-200 shadow-sm hover:shadow-md'
@@ -114,42 +112,44 @@ export default function HomePage() {
                 )}
               </div>
 
-              <h2 className="text-lg font-bold mb-1 line-clamp-1">{novel.title}</h2>
+              <h2 className="text-base sm:text-lg font-bold mb-1 line-clamp-1">{novel.title}</h2>
               {novel.description && (
                 <p className="text-xs opacity-75 mb-3 line-clamp-1">{novel.description}</p>
               )}
 
-              {/* 冒頭句プレビュー（文豪モードは縦書き、SNSモードは横書き） */}
+              {/* 句プレビュー */}
               <div
-                className={`my-3 p-3 rounded-lg min-h-[110px] flex items-center justify-center ${
+                className={`my-3 p-4 rounded-lg flex items-center justify-center overflow-x-auto ${
                   isBungo ? 'bg-[#f2ece0]' : 'bg-gray-50'
                 }`}
               >
                 {isBungo ? (
-                  <div className="writing-vertical h-28 flex flex-col justify-center gap-2 text-sm tracking-widest leading-relaxed">
+                  <div className="flex flex-row-reverse gap-5 py-1">
                     {novel.verses.slice(0, 2).map((v) => (
-                      <p key={v.id}>
-                        {v.kami}　{v.naka}　{v.shimo}
-                      </p>
+                      <div key={v.id} className="writing-vertical flex flex-col gap-1.5 text-sm sm:text-base tracking-widest">
+                        <span className="whitespace-nowrap">{v.kami}</span>
+                        <span className="whitespace-nowrap pt-4">{v.naka}</span>
+                        <span className="whitespace-nowrap pt-8">{v.shimo}</span>
+                      </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="w-full space-y-1.5 text-sm">
+                  <div className="w-full space-y-2 text-sm">
                     {novel.verses.slice(0, 2).map((v) => (
-                      <p key={v.id} className="font-medium">
-                        {v.kami} / {v.naka} / {v.shimo}
-                      </p>
+                      <div key={v.id} className="font-medium leading-relaxed">
+                        <span>{v.kami}</span>　<span>{v.naka}</span>　<span>{v.shimo}</span>
+                      </div>
                     ))}
                   </div>
                 )}
               </div>
 
               <div className="flex items-center justify-between pt-2 border-t border-black/5 text-xs opacity-80">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 min-w-0">
                   <Avatar url={novel.author.avatarUrl} name={novel.author.displayName} size="sm" />
-                  <span>{novel.author.displayName}</span>
+                  <span className="truncate">{novel.author.displayName}</span>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 shrink-0">
                   <span className="flex items-center gap-1">
                     <MessageSquare className="w-3.5 h-3.5" />
                     {novel._count.verses}句
