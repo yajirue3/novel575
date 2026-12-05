@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* 文豪モード（和モダン） */
+body[data-theme="bungo"] {
+  background-color: #f7f4eb;
+  color: #2c2520;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", Georgia, serif;
+}
+
+/* タイムラインモード（現代SNS） */
+body[data-theme="sns"] {
+  background-color: #f3f4f6;
+  color: #111827;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
